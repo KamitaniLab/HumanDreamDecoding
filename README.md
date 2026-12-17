@@ -10,25 +10,22 @@ Horikawa, T., Tamaki, M., Miyawaki, Y., & Kamitani, Y. (2013) "Neural decoding o
 
 ### Download fMRI data
 
-First, download raw fMRI data from <http://brainliner.jp/data/brainliner/Human_Dream_Decoding> and put them in `data/raw/` directory.
-Data for all three subjects and all sessions are required.
-Because the raw fMRI data is very large (>30GB), if you want to skip the following preprocessing step and start from the decoding analyses, you can download preprocessed data from the Supplementary File of the above web page.
+BrainLiner, which originally hosted the data for this repository, has been shut down.
+
+To reproduce the decoding analyses, you need the preprocessed data for all three subjects in the `data/preproc/` directory. The same dataset as the one on BrainLiner will be released on figshare. It is now in preparation, and the link will be added here once it is available.
+
+Separately, preprocessed fMRI data for two subjects, released for [Horikawa & Kamitani (2017)](https://doi.org/10.3389/fncom.2017.00004), are available at [figshare](https://doi.org/10.6084/m9.figshare.30284458).
+Note that the scripts in this repository cannot be run on these files as they are, because the file names and data format are different.
+
+For inquiries about the data, please contact <kamitanilab@gmail.com>.
 
 ### fMRI data preprocessing
 
-To convert raw fMRI data to preprocessed data, change directory to the code/ and type:
+This step is not necessary if you use the preprocessed data. The preprocessed data were created from the raw fMRI data with `code/convertRawDatatoPreprocessedData.m`. The raw fMRI data are not currently available for download.
 
-``` matlab
->> convertRawDatatoPreprocessedData
-```
+### Perform stimulus-to-dream decoding analysis
 
-in the MATLAB terminal.
-The preprocessed data will be saved in `data/preproc/` directory.
-Because the preprocessing requires over 30 GB memory (and it takes about an hour), it may be better to run this code on your cluster machine, not on your local PC.
-
-### Perform stimulus-to-dream decoding anlaysis
-
-To perform decoding analyses, type:
+To perform decoding analyses, change directory to `code/` and type the following in the MATLAB terminal:
 
 ``` matlab
 >> Perception2SleepDecoding_BATCH
@@ -44,4 +41,4 @@ The data provided here is released under the Open Data Commons Attribution Licen
 
 The scripts provided here are released under the MIT license (<http://opensource.org/licenses/mit-license.php>).
 
-Contact: brainliner-admin@atr.jp
+Contact: <kamitanilab@gmail.com>
